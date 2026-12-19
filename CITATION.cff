@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Host Anonymizer Bench"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - alias: "onyks-os"
+    name: "onyks-os"
+repository-code: "https://github.com/onyks-os/host-anonymizer-bench"
+url: "https://onyks-os.github.io/hab/"
+abstract: "Reproducible, side-by-side leak measurements of host-level Tor anonymizers (TTP, AnonSurf, ...)"
+keywords:
+  - "host-anonymizer-bench"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-19"
