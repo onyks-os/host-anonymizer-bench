@@ -27,7 +27,7 @@ configuration, with the results page generated from raw data.
 | Item | Description |
 | :--- | :---------- |
 | **Pin** | Fill `docs/tools/ttp.md` and `docs/tools/anonsurf.md`: versions, commands, configurations, not-applicable tests |
-| **Image** | Prepared Parrot Home 7.4 image, its checksum and the preparation steps |
+| **Image** | Prepare the verified Parrot Home 7.5 image (see `docs/guest-image.md`) and pin its SHA-512 |
 | **Runner** | One command per test, tool and configuration, on `nse.vm`; JSON per run, pcaps, logs |
 | **Classifier rules** | The Tor / beacon / local-allowed / leak classes from the consensus the guest used |
 | **Freeze** | Tag the methodology version before the campaign |
@@ -38,11 +38,11 @@ configuration, with the results page generated from raw data.
 
 ## Next — More tools
 
-**Goal:** add Hulios with an adapter and no change to the runner.
+**Goal:** add more host-level tools, each with an adapter and no change to the runner.
 
 | Item | Description |
 | :--- | :---------- |
-| **Hulios** | Adapter and tool page |
+| **Further tools** | One adapter and one tool page each |
 | **Other distributions** | Only for tools that support them, with one image each |
 
 ---

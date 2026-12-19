@@ -9,7 +9,8 @@ Source: <https://github.com/onyks-os/TransparentTorProxy>. Same maintainer as th
 
 ## Version
 
-<!-- TODO: pin at campaign start. v0.5.2 is the latest tag on 2026-12-19. -->
+**0.5.3** (not released yet: the first TTP release on NSE 3.2). Record the tag's commit and the
+`.deb`'s SHA-256 here when it is out.
 
 Installed from the release's native `.deb` (the same path TTP's own Parrot qualification uses),
 with its checksum checked.

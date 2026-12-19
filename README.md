@@ -46,7 +46,7 @@ See the [roadmap](ROADMAP.md).
 
 ## How it measures
 
-* **One image**: Parrot OS Home 7.4, pinned by checksum, a fresh copy-on-write overlay per run.
+* **One image**: Parrot OS Home 7.5, pinned by checksum, a fresh copy-on-write overlay per run.
 * **An observer the tool cannot touch**: frames are captured by QEMU below the guest, and the guest
   is driven over the QEMU guest agent, never over the network under test.
 * **No pass while blind**: a test window counts only if its beacons and its positive control were
@@ -64,7 +64,6 @@ The full rules are in the [methodology](docs/methodology.md); the reasons for th
 | :--- | :--- |
 | [TransparentTorProxy](docs/tools/ttp.md) | first campaign |
 | [AnonSurf](docs/tools/anonsurf.md) | first campaign |
-| Hulios | planned |
 
 ## Conflict of interest
 

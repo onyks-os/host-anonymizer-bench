@@ -121,3 +121,6 @@ env/
 .pytype/
 .hypothesis/
 .ipynb_checkpoints
+
+# Local benchmark data: guest images, run outputs (never committed)
+target/

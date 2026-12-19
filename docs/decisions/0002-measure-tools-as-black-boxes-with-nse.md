@@ -19,7 +19,7 @@ should not carry one study. The comparison needs:
 - the same system for every tool (one Parrot OS image), the same stimuli, the same capture;
 - an observer the tools under test cannot influence;
 - a verdict that cannot be "no leak" while the measurement is blind;
-- room for more tools later (Hulios was named).
+- room for more tools later.
 
 The project was scaffolded from TemplateRepository (OpenSSFTemplate v0.2.0), Python profile, with
 the `mkdocs` and `citation` modules.

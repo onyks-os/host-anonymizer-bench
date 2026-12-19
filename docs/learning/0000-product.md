@@ -39,7 +39,6 @@ No public, rerunnable side-by-side measurement of host-level anonymizers was fou
 | :--- | :--- | :--- |
 | TransparentTorProxy (TTP) | Python; its own `inet ttp` nftables table, its own Tor instance, DNS through a bind-mount overlay, a watchdog | [repository](https://github.com/onyks-os/TransparentTorProxy) |
 | AnonSurf 6 | Parrot OS's tool, Go CLI driving systemd services, Qt 6 frontend; shipped with Parrot 7.4 | [Parrot docs](https://docs.parrotsec.org/docs/tools/anonsurf) |
-| Hulios (later) | Rust; eBPF redirection of TCP and DNS into an embedded Arti client, with a kill switch | [Tor forum announcement](https://forum.torproject.org/t/hulios-an-ebpf-powered-transparent-tor-gateway-for-linux/21925) |
 
 ## Scope
 

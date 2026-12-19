@@ -13,7 +13,6 @@ and which tests are not applicable and why.
 | :--- | :--- | :--- |
 | TransparentTorProxy (TTP) | [ttp.md](ttp.md) | in the first campaign |
 | AnonSurf | [anonsurf.md](anonsurf.md) | in the first campaign |
-| Hulios | — | planned |
 
 A page is filled in completely, with every `TODO` resolved, before the campaign it belongs to
 starts. The versions are fixed then, not earlier.

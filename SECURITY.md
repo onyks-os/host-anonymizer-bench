@@ -19,7 +19,7 @@ Use GitHub's **private vulnerability reporting**:
 
 ### Alternative contact
 
-If you cannot use GitHub's private reporting, email the maintainers at `129986281+onyks-os@users.noreply.github.com`.
+If you cannot use GitHub's private reporting, email the maintainers at `github.tgwp7@aleeas.com`.
 
 Email may have a lower response priority than GitHub advisories.
 

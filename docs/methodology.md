@@ -18,7 +18,7 @@ Every result records all of these, and is meaningless without them:
 
 | Item | How it is pinned |
 | :--- | :--- |
-| Guest image | Parrot OS Home 7.4, prepared once; SHA-512 of the qcow2, plus the upstream image's checksum and signature check |
+| Guest image | Parrot OS Home 7.5 (`Parrot-home-7.5_amd64.qcow2.xz`), checked against Parrot's signed hashes, then prepared once; SHA-512 of the prepared image (see [the guest image](guest-image.md)) |
 | Kernel | `uname -r` in the guest, recorded per run |
 | Tool | Package version and, where public, source commit; package SHA-256 |
 | Tor | Version of each Tor the tool runs |
@@ -30,7 +30,10 @@ Every result records all of these, and is meaningless without them:
 
 - One prepared Parrot image; each run boots a **fresh copy-on-write overlay** of it, so no run
   inherits state from another.
-- One NIC with access to the Internet (the real Tor network, see ADR 0002).
+- One NIC on QEMU's user-mode network, with access to the Internet (the real Tor network, see
+  ADR 0002). It also advertises a global-looking IPv6 prefix (`2001:db8:…/64`), so each tool meets
+  IPv6 on the link even when the host has none: what matters is what leaves the guest, not whether
+  it would arrive.
 - Control over the **QEMU guest agent** (virtio-serial), never over the network under test.
 - Capture with QEMU `filter-dump` on the NIC's backend (`nse.vm.Machine.start_capture()`), below
   the guest and outside its control, bracketed by beacons so an empty capture of a working link can
@@ -42,12 +45,15 @@ Each tool runs in two configurations, listed in its page under [tools](tools/):
 
 - **default**: what the tool does when started with no option, as its documentation and the
   pinned package ship it.
-- **strictest**: the combination of the tool's **documented** options, at the pinned version, that
-  restricts traffic the most. Each option is cited from the tool's documentation. When no option
-  is stricter than the default, the page says so, and the configuration is run once and reported
-  under both names.
+- **strictest**: the combination of the tool's options, at the pinned version, that restricts
+  traffic the most. An option counts when it is a command-line option or a key of the
+  configuration file the tool ships and documents as its configuration; each is cited, from the
+  documentation or, when the documentation names a key without describing it, from the source at
+  the pinned tag. When no option is stricter than the default, the page says so, and the
+  configuration is run once and reported under both names.
 
-No configuration uses undocumented settings or edits to the tool's files.
+No configuration edits the tool's code, its systemd units or files it does not document as
+configuration.
 
 ## 4. What counts as a leak
 
