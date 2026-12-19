@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial project scaffold generated from
   [OpenSSFTemplate](https://github.com/onyks-os/OpenSSFTemplate).
+- Methodology draft (`docs/methodology.md`), tool pages for TTP and AnonSurf,
+  ADR 0002 and the threat model draft.
 
 ### Changed
 

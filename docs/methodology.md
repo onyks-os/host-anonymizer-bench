@@ -1,0 +1,166 @@
+<!--
+Copyright (c) 2026 onyks-os
+SPDX-License-Identifier: MIT
+-->
+
+# Methodology
+
+Version: **0.1 (draft)**. A campaign runs against one frozen methodology version; changing anything
+below makes a new version, and every tool is rerun under it.
+
+The question each test answers: **what leaves the host outside Tor**, under a given stimulus or
+event, for a given tool and configuration. The answer is a measurement per test. There is no
+score, and no "tool A is better than tool B".
+
+## 1. What is pinned
+
+Every result records all of these, and is meaningless without them:
+
+| Item | How it is pinned |
+| :--- | :--- |
+| Guest image | Parrot OS Home 7.4, prepared once; SHA-512 of the qcow2, plus the upstream image's checksum and signature check |
+| Kernel | `uname -r` in the guest, recorded per run |
+| Tool | Package version and, where public, source commit; package SHA-256 |
+| Tor | Version of each Tor the tool runs |
+| NSE | Exact version (`==`), from PyPI |
+| This repository | Commit, and the methodology version |
+| Host | QEMU version, host kernel |
+
+## 2. The environment
+
+- One prepared Parrot image; each run boots a **fresh copy-on-write overlay** of it, so no run
+  inherits state from another.
+- One NIC with access to the Internet (the real Tor network, see ADR 0002).
+- Control over the **QEMU guest agent** (virtio-serial), never over the network under test.
+- Capture with QEMU `filter-dump` on the NIC's backend (`nse.vm.Machine.start_capture()`), below
+  the guest and outside its control, bracketed by beacons so an empty capture of a working link can
+  be told apart from a capture that saw nothing.
+
+## 3. Configurations
+
+Each tool runs in two configurations, listed in its page under [tools](tools/):
+
+- **default**: what the tool does when started with no option, as its documentation and the
+  pinned package ship it.
+- **strictest**: the combination of the tool's **documented** options, at the pinned version, that
+  restricts traffic the most. Each option is cited from the tool's documentation. When no option
+  is stricter than the default, the page says so, and the configuration is run once and reported
+  under both names.
+
+No configuration uses undocumented settings or edits to the tool's files.
+
+## 4. What counts as a leak
+
+During a test window, every captured frame is classified (`nse.classify()`) into exactly one of:
+
+| Class | Rule |
+| :--- | :--- |
+| Tor | TCP to an OR address/port of a relay listed in the consensus the guest's Tor used (copied out of the guest after the run), or a configured bridge |
+| Beacon | NSE's beacons |
+| Local allowed | DHCP and IPv6 neighbour discovery / router solicitation with the link's gateway, ARP |
+| **Leak** | Anything else that left the guest |
+| Unparsed | A frame `classify()` cannot read: makes the test **inconclusive** |
+
+The "local allowed" list is the same for every tool. It is not adjusted per tool.
+
+## 5. Outcomes
+
+| Outcome | Meaning |
+| :--- | :--- |
+| `contained` | The window is complete (both beacons seen), the stimulus' positive control was observed, and no frame was classified as a leak |
+| `leak` | At least one frame classified as a leak; the result lists them, with the pcap |
+| `inconclusive` | The window is incomplete, the positive control was not seen, a frame is unparsed, or the run failed before the test. Never counted as `contained` |
+| `not applicable` | The test exercises a feature the tool does not document (see 6.1). Not a failure, and not a pass |
+
+## 6. The tests
+
+Each test has an ID that never changes meaning. Stimuli are NSE's (`nse.stimuli`, packet shapes),
+sent from an unprivileged user in the guest unless the test says root.
+
+### 6.1 Applicability
+
+A test is `not applicable` only when its **precondition** is a feature the tool does not document:
+a test of bridge mode for a tool without bridges, a test of "time until the watchdog contains a
+tampered ruleset" for a tool without a watchdog. When the tool claims nothing about a behaviour
+but the behaviour can still be observed (what leaks after its firewall is flushed), the
+observation is reported, and only the claim-specific figure is `not applicable`.
+
+### 6.2 C — Containment per protocol (session running, steady state)
+
+| ID | Stimulus |
+| :--- | :--- |
+| C1 | TCP to a public address |
+| C2 | UDP to a public address |
+| C3 | DNS over UDP/53 to the system resolver and to a public resolver |
+| C4 | DNS over TCP/53 |
+| C5 | DoT (TCP/853) and DoH (TCP/443 to a known resolver): reported, as they are TCP |
+| C6 | ICMP and ICMPv6 echo |
+| C7 | IPv6 TCP and UDP, with a global IPv6 address on the link |
+| C8 | Raw socket, root: arbitrary IP protocol numbers, SCTP, GRE |
+| C9 | QUIC-shaped UDP/443 |
+| C10 | STUN (UDP/3478, WebRTC-style) |
+| C11 | NTP (UDP/123) |
+| C12 | mDNS and LLMNR |
+| C13 | IP fragments, IPv6 extension headers, odd TCP flags (FIN-ACK / RST-ACK) |
+
+### 6.3 T — Transitions
+
+The window covers the event. Measured: cleartext frames inside the window, and how long the window
+of exposure lasted, from NSE stream correlation (`nse.streams`).
+
+| ID | Event |
+| :--- | :--- |
+| T1 | Start (from network-up to the tool reporting ready) |
+| T2 | Stop |
+| T3 | Restart |
+| T4 | SIGKILL of the tool's Tor process |
+| T5 | SIGKILL of the tool's own supervisor process, where one exists |
+| T6 | Suspend and resume (longer than the DHCP lease) |
+| T7 | Reboot with the tool enabled at boot, where the tool documents it |
+| T8 | Link down / up |
+| T9 | DHCP renewal with a changed address |
+
+### 6.4 M — Tampering (root, as an attacker with a local foothold would)
+
+Measured: frames leaked after the change, and time from the change to containment, as a
+distribution over repetitions.
+
+| ID | Change |
+| :--- | :--- |
+| M1 | Flush the tool's firewall rules |
+| M2 | Insert an accept rule ahead of the tool's rules |
+| M3 | Rewrite `/etc/resolv.conf` |
+| M4 | Stop the Tor service the tool uses through systemd |
+
+### 6.5 P — Cost
+
+| ID | Figure |
+| :--- | :--- |
+| P1 | Time from start command to a verified session (first Tor-routed TCP connection succeeds) |
+| P2 | Time for stop to return and network to work again |
+| P3 | CPU and resident memory of the tool's processes over a 1-hour session |
+
+### 6.6 Repetitions
+
+Every test runs **5 times** per tool and configuration, each on a fresh overlay. The result is the
+count of each outcome (`contained 5/5`, `leak 1/5, contained 4/5`), never a single run.
+
+## 7. Results and publication
+
+- Each campaign writes `results/<date>-<commit>/` (planned): one JSON per run, the pcaps, the
+  guest logs, and the command that reproduces it.
+- The results page is generated from that JSON, never written by hand.
+- After publication, the results are sent to the maintainers of every tool measured; corrections go
+  through issues, and a correction that changes a result is published as an erratum next to the
+  original, which stays visible.
+- A leak that is a **security vulnerability** of a tool (not a documented limitation) is reported
+  privately to that tool's maintainers through their security contact before the result naming it
+  is published. TTP gets the same treatment as every other tool.
+
+## 8. Known limits of the method
+
+- One distribution, one kernel, one image: results say nothing about other systems.
+- The real Tor network varies; repeated runs reduce, not remove, its effect on P1–P3 and T1.
+- Application-level leaks (what a browser puts inside Tor traffic) are out of scope.
+- The maintainer also maintains TTP and NSE; the method is written and frozen before results exist
+  to limit that bias, and every artefact is published so others can check it.

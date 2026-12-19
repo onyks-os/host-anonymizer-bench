@@ -39,3 +39,4 @@ make adr TITLE="Short decision title"
 ## Index of Decisions
 
 1. [0001-record-architecture-decisions.md](0001-record-architecture-decisions.md) — Record architectural decisions as ADRs.
+2. [0002-measure-tools-as-black-boxes-with-nse.md](0002-measure-tools-as-black-boxes-with-nse.md) — Measure tools as black boxes with NSE, in a repository of their own.

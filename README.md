@@ -21,86 +21,58 @@ SPDX-License-Identifier: MIT
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> •
-  <a href="#requirements">Requirements</a> •
-  <a href="#installation">Installation</a> •
-  <a href="#usage">Usage</a> •
-  <a href="#how-it-works">How It Works</a> •
+  <a href="#why-hab">Why HAB?</a> •
+  <a href="#status">Status</a> •
+  <a href="#how-it-measures">How it measures</a> •
+  <a href="#tools">Tools</a> •
+  <a href="#conflict-of-interest">Conflict of interest</a> •
   <a href="#obtain-feedback--contributions">Contribute</a>
 </p>
 
 ---
 
-<!-- TODO(template): add a demo GIF or screenshot under assets/ and link it here. -->
-
----
-
 ## Why HAB?
 
-<!-- TODO(template): state the problem this project solves and how it differs from existing alternatives. Name at least one alternative and the concrete architectural advantage over it. -->
+Several tools route a whole Linux host through Tor, and each one says it does not leak. HAB runs
+them on the **same system, with the same traffic, watched the same way**, and reports what left the
+host outside Tor, test by test. There is no score and no ranking: one result per test, per tool,
+per configuration, with the capture and the command that reproduces it.
 
-Key architectural advantages:
+## Status
 
-* **<!-- TODO(template): advantage 1 -->**
-* **<!-- TODO(template): advantage 2 -->**
-* **<!-- TODO(template): advantage 3 -->**
+**Methodology draft, no code yet.** The harness is built on
+[Network Sandbox Engine](https://github.com/onyks-os/NetworkSandboxEngine) and waits for NSE 3.2.
+See the [roadmap](ROADMAP.md).
 
-## Features
+## How it measures
 
-<!-- TODO(template): one bullet per user-visible capability. Bold the feature name, then explain the mechanism, not just the outcome. -->
+* **One image**: Parrot OS Home 7.4, pinned by checksum, a fresh copy-on-write overlay per run.
+* **An observer the tool cannot touch**: frames are captured by QEMU below the guest, and the guest
+  is driven over the QEMU guest agent, never over the network under test.
+* **No pass while blind**: a test window counts only if its beacons and its positive control were
+  seen (NSE); otherwise the result is `inconclusive`, never `contained`.
+* **Two configurations per tool**: its default, and its strictest documented configuration.
+* **Four outcomes**: `contained`, `leak`, `inconclusive`, `not applicable`. A test that needs a
+  feature the tool does not have is not applicable, not failed.
 
-* **Feature name**: description.
+The full rules are in the [methodology](docs/methodology.md); the reasons for this shape in
+[ADR 0002](docs/decisions/0002-measure-tools-as-black-boxes-with-nse.md).
 
-## Requirements
+## Tools
 
-* **Python 3.10+**
-<!-- TODO(template): list runtime, OS, and privilege requirements. -->
+| Tool | Status |
+| :--- | :--- |
+| [TransparentTorProxy](docs/tools/ttp.md) | first campaign |
+| [AnonSurf](docs/tools/anonsurf.md) | first campaign |
+| Hulios | planned |
 
-## Installation
+## Conflict of interest
 
-<!-- TODO(template): document each supported install path, most-recommended first. -->
-
-```bash
-git clone https://github.com/onyks-os/host-anonymizer-bench.git
-cd host-anonymizer-bench
-make setup
-```
-
-For instructions on verifying the integrity and authenticity of release assets, see the
-[Release Verification Guide](docs/verification.md).
-
-## Usage
-
-For the complete list of commands, options, exit codes, and technical specifications, see the
-[External Interfaces Reference](docs/interfaces.md).
-
-### Quick Start
-
-```bash
-<!-- TODO(template): the shortest command sequence that produces value. -->
-```
-
-## How It Works
-
-```mermaid
-flowchart LR
-    Input["Input"] --> Core["HAB Core"]
-    Core --> Output["Output"]
-```
-
-<!-- TODO(template): number the main execution steps, then link the architecture guide. -->
-
-For a detailed walkthrough of the execution flows, trust boundaries, and modular components, see the:
-
-**[Technical Architecture & Design Guide](docs/architecture.md)**
-
-## Known Behavior & Limitations
-
-> [!WARNING]
-> <!-- TODO(template): document known limitations honestly. Users trust projects that state their limits. -->
-
-For a full breakdown of residual risks and the STRIDE threat model, see
-[`docs/security-assessment.md`](docs/security-assessment.md).
+HAB's maintainer also maintains [TransparentTorProxy](https://github.com/onyks-os/TransparentTorProxy),
+one of the tools measured, and NSE, the library the measurements rely on. To limit that bias, the
+methodology is written and frozen before any result exists, a change to it reruns every tool, and
+every raw capture is published so anyone can check a result. Corrections from any tool's
+maintainers are welcome as issues.
 
 ## Development & Testing
 
@@ -125,14 +97,15 @@ HAB uses a **Makefile** to standardize the development pipeline.
 ├── Makefile                # Developer entrypoint (see make/)
 ├── make/                   # Modular Makefile fragments
 ├── docs/                   # Technical documentation and ADRs
-├── scripts/                # Installation, verification, and maintenance scripts
+├── scripts/                # Verification and maintenance scripts
 ├── tests/                  # Test suites
-└── hab/        # Main source package
+├── docs/methodology.md     # The rules every measurement follows
+├── docs/tools/             # One page per tool under test
+└── hab/                    # The runner (not written yet)
 ```
 
 ## Obtain, Feedback & Contributions
 
-* **Obtain**: releases are published on the [GitHub Releases](https://github.com/onyks-os/host-anonymizer-bench/releases) page.
 * **Feedback**: report bugs or request features on the [GitHub Issues](https://github.com/onyks-os/host-anonymizer-bench/issues) tracker.
 * **Contribute**: read the [Contributing Guidelines](CONTRIBUTING.md) before submitting code.
 * **Security**: review the [Security Policy](SECURITY.md) before reporting any vulnerability.

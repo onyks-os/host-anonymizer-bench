@@ -41,3 +41,4 @@ What I still do not fully understand, and what to study next.
 
 | # | Topic | ADR |
 | :-- | :---- | :-- |
+| 0000 | [Product](0000-product.md) | [0002](../decisions/0002-measure-tools-as-black-boxes-with-nse.md) |

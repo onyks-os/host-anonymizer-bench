@@ -7,42 +7,51 @@ release dates.
 
 ---
 
-## Current Status (v0.1.0)
+## Current Status (before v0.1.0)
 
 Delivered:
 
-<!-- TODO(template): list what already works. Keep it factual — this section is what users read to
-     decide whether the project is usable today. -->
-
 - Project scaffold, CI pipeline, and governance documents.
+- [Product study](docs/learning/0000-product.md), [ADR 0002](docs/decisions/0002-measure-tools-as-black-boxes-with-nse.md),
+  draft [methodology](docs/methodology.md) and [threat model](docs/security-assessment.md).
+
+**Blocked on NSE 3.2** being published. No harness code is written before then.
 
 ---
 
-## v0.1.0 — <!-- TODO(template): milestone name -->
+## v0.1.0 — First campaign: TTP and AnonSurf
 
-**Goal:** <!-- TODO(template): one sentence stating the outcome this milestone delivers. -->
+**Goal:** every test of the methodology run 5 times on TTP and AnonSurf, default and strictest
+configuration, with the results page generated from raw data.
 
 | Item | Description |
 | :--- | :---------- |
-| **<!-- TODO -->** | <!-- TODO --> |
+| **Pin** | Fill `docs/tools/ttp.md` and `docs/tools/anonsurf.md`: versions, commands, configurations, not-applicable tests |
+| **Image** | Prepared Parrot Home 7.4 image, its checksum and the preparation steps |
+| **Runner** | One command per test, tool and configuration, on `nse.vm`; JSON per run, pcaps, logs |
+| **Classifier rules** | The Tor / beacon / local-allowed / leak classes from the consensus the guest used |
+| **Freeze** | Tag the methodology version before the campaign |
+| **Results page** | Generated from `results/`, published on the docs site |
+| **Scheduled CI** | A weekly job on a runner with KVM, not per pull request |
 
 ---
 
-## Next — <!-- TODO(template): milestone name -->
+## Next — More tools
 
-**Goal:** <!-- TODO(template): one sentence. -->
+**Goal:** add Hulios with an adapter and no change to the runner.
 
 | Item | Description |
 | :--- | :---------- |
-| **<!-- TODO -->** | <!-- TODO --> |
+| **Hulios** | Adapter and tool page |
+| **Other distributions** | Only for tools that support them, with one image each |
 
 ---
 
 ## Explicitly Out of Scope
 
-Stating what the project will *not* do is as valuable as stating what it will.
-
-<!-- TODO(template): list non-goals. -->
+- A score, ranking or "better than" statement.
+- Application-level anonymity (fingerprinting, what an application puts inside Tor).
+- Tools that are not host-level.
 
 ---
 
