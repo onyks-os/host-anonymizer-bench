@@ -36,4 +36,9 @@ Installed from that `.deb` (the same path TTP's own Parrot qualification uses).
 
 ## Not applicable
 
-None of the containment tests (C1–C13). T and M are measured in a later step of the harness.
+| Test | Why |
+| :--- | :--- |
+| T7 | TTP documents no start at boot: "TTP has no start-at-boot mode" (`docs/web/tutorials/automating-sessions.md` at the pinned commit) |
+
+Units the harness acts on: Tor runs in `ttp-tor.service` (T4 kills its main process, M4 stops it),
+the watchdog in `ttp-watchdog.service` (T5). P3 measures both.

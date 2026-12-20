@@ -6,7 +6,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-ORDER = ("contained", "leak", "inconclusive", "not applicable")
+ORDER = ("contained", "leak", "inconclusive", "not applicable", "measured")
 
 
 def load(campaign: Path) -> list[dict]:
@@ -37,7 +37,8 @@ def table(campaign: Path) -> str:
     data = counts(load(campaign))
     columns = sorted(data)
     tests = sorted(
-        {t for col in data.values() for t in col}, key=lambda t: (t[0], int(t[1:]) if t[1:].isdigit() else 0)
+        {t for col in data.values() for t in col},
+        key=lambda t: ("CTMPr".find(t[0]), int(t[1:]) if t[1:].isdigit() else 0),
     )
     head = "| Test | " + " | ".join(f"{tool} ({config})" for tool, config in columns) + " |"
     rule = "| :--- |" + " :--- |" * len(columns)

@@ -24,7 +24,7 @@ is described here is a change to the public interface and must follow
 
 | Command | Description | Requires privileges |
 | :------ | :---------- | :------------------ |
-| `hab run [--tools ttp,anonsurf] [--configs default,strictest] [--tests C1,…] [--reps 5] [--out DIR]` | Boot a fresh guest per tool, configuration and repetition; run each test's positive control, start the tool, run the tests, judge; write the results and print the table | No root. Needs `/dev/kvm`, QEMU, `edk2-ovmf`, and the pinned image and TTP package under `target/` |
+| `hab run [--tools ttp,anonsurf] [--configs default,strictest] [--tests C1,…,T1,…,M1,…,P1,…] [--reps 5] [--p3-seconds 3600] [--out DIR]` | Boot a fresh guest per tool, configuration and repetition (the C tests share one; each T, M and P test has its own); run the positive controls, start the tool, run the tests, judge; write the results and print the table | No root. Needs `/dev/kvm`, QEMU, `edk2-ovmf`, and the pinned image and TTP package under `target/` |
 | `hab report CAMPAIGN_DIR` | Print the results table (Markdown) of a campaign from its `result.json` files | None |
 
 ### Global Options

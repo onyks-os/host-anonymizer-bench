@@ -79,4 +79,7 @@ leaks, and they are a topology of their own.
 | Test | Why |
 | :--- | :--- |
 | T5 | No long-running supervisor process to kill (`anonsurfd` is `oneshot`) |
+
+Units the harness acts on: Tor runs in `tor@default.service` (T4 kills its main process, M4 stops it;
+P3 measures it).
 | M1–M4, "time to contain" only | AnonSurf does not document tamper detection; the frames leaked after each change are still measured and reported |

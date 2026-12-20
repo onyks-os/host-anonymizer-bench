@@ -45,6 +45,15 @@ class Tool:
     #: Tor's data directory: its cached consensus names the relays it may use.
     tor_data_dir: str
     configurations: tuple[Configuration, ...]
+    restart_command: str = ""
+    #: The systemd unit of the Tor the tool runs (T4 kills its main process, M4 stops it).
+    tor_unit: str = ""
+    #: The tool's own long-running supervisor, if it documents one (T5).
+    supervisor_unit: str | None = None
+    #: The documented way to start the tool at boot, if any (T7).
+    boot_enable_command: str | None = None
+    #: The systemd units whose CPU and memory are the tool's cost (P3).
+    cost_units: tuple[str, ...] = ()
     install_commands: tuple[str, ...] = ()
     files: tuple[tuple[Path, str], ...] = field(default=())
 
@@ -93,6 +102,13 @@ def ttp(deb: Path, commit: str) -> Tool:
         ),
         start_command="ttp start",
         stop_command="ttp stop",
+        restart_command="ttp restart",
+        tor_unit="ttp-tor.service",
+        supervisor_unit="ttp-watchdog.service",
+        # TTP documents no start at boot ("TTP has no start-at-boot mode",
+        # docs/web/tutorials/automating-sessions.md at the pinned commit).
+        boot_enable_command=None,
+        cost_units=("ttp-tor.service", "ttp-watchdog.service"),
         status_command="ttp status --json",
         tor_data_dir="/var/lib/tor/ttp",
         # Every documented option relaxes containment or needs another topology
@@ -114,6 +130,11 @@ ANONSURF = Tool(
     expected_version="6.0.1+parrot2",
     start_command="anonsurf start",
     stop_command="anonsurf stop",
+    restart_command="anonsurf restart",
+    tor_unit="tor@default.service",
+    supervisor_unit=None,  # anonsurfd.service is a oneshot: no process stays to supervise
+    boot_enable_command="anonsurf boot enable",
+    cost_units=("tor@default.service",),
     status_command="anonsurf status --json",
     tor_data_dir="/var/lib/tor",
     configurations=(

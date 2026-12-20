@@ -69,6 +69,8 @@ flowchart TD
 | `measure` | Positive control, one test's capture window (guest-sent frames only), judging into an outcome | — |
 | `runner` | One run in a fresh guest, end to end; writes `result.json` | Any exception is recorded in the result as `error`: the run counts as inconclusive |
 | `report` | Results table from result files | — |
+| `traffic` | Background stimulus streams and a resolver loop in the guest, for T and M; a systemd unit restarts them at boot (T7) | — |
+| `scenarios` | T1–T9 and M1–M4 (event, window, settle time, applicability), P helpers (cgroup sampling), leak timing | An event a tool does not document is `not applicable`, without booting a guest |
 | `cli` | `hab run`, `hab report` | Image or package digest mismatch stops before any run |
 
 ---

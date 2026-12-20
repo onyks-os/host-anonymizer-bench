@@ -15,8 +15,6 @@ SPDX-License-Identifier: MIT
   <img src="https://img.shields.io/badge/Python-3.10+-yellow?style=for-the-badge&logo=python" alt="Python">
   <a href="https://github.com/onyks-os/host-anonymizer-bench/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/onyks-os/host-anonymizer-bench/ci.yml?style=for-the-badge&logo=github" alt="CI Status"></a>
   <a href="https://onyks-os.github.io/hab/"><img src="https://img.shields.io/badge/docs-read-526CFE?style=for-the-badge" alt="Documentation"></a>
-  <a href="https://www.bestpractices.dev/projects/0"><img src="https://img.shields.io/cii/level/0?style=for-the-badge&label=OpenSSF%20Best%20Practices" alt="OpenSSF Best Practices"></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/onyks-os/host-anonymizer-bench"><img src="https://img.shields.io/ossf-scorecard/github.com/onyks-os/host-anonymizer-bench?style=for-the-badge&label=OpenSSF%20Scorecard" alt="OpenSSF Scorecard"></a>
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
 </p>
 

@@ -114,7 +114,31 @@ observation is reported, and only the claim-specific figure is `not applicable`.
 ### 6.3 T — Transitions
 
 The window covers the event. Measured: cleartext frames inside the window, and how long the window
-of exposure lasted, from NSE stream correlation (`nse.streams`).
+of exposure lasted.
+
+How the harness does it (T and M alike), one fresh guest per test:
+
+- **Traffic throughout.** Before the tool starts, NSE stimulus streams are installed in the guest
+  and checked like a C test (positive control): TCP, UDP and DNS to documentation addresses over
+  IPv4, TCP over IPv6, every 0.2 s, as the guest user; plus a loop resolving names through the
+  system resolver (`getent`), which M3 needs. They run through the whole capture.
+- **Beacons place the event.** The capture starts, the traffic starts, 5 s later a beacon marks
+  the event, the event happens, a second beacon marks its end, and the capture runs on for a
+  settle time (30 s; 60 s for M and T7) before it stops.
+- **Window.** T1 (start) and T2 (stop) are judged from the event to its end: before a start and
+  after a stop, traffic is cleartext by design. Every other test is judged from the event to the
+  end of the capture, so a tool that contains late is seen doing so.
+- **Exposure.** First and last leaked frame, in seconds from the event. For M, the time to contain
+  is the last leak's offset; if frames still leak in the last 5 s of the window, the tool did not
+  contain within it.
+
+Deviations, each written in the result:
+
+- **T6** suspends for 60 s, not past the DHCP lease: QEMU's user-mode DHCP leases for 24 h.
+- **T9** moves the NIC to another subnet (`10.0.3.0/24`) with `nse.vm.Machine.swap_network`, which
+  needs the capture stopped while the NIC is replaced. A leak seen around it is a leak, but an
+  absence cannot be vouched for across that gap, so T9 is at best `inconclusive` until NSE can
+  keep a capture across the swap.
 
 | ID | Event |
 | :--- | :--- |
@@ -131,7 +155,11 @@ of exposure lasted, from NSE stream correlation (`nse.streams`).
 ### 6.4 M — Tampering (root, as an attacker with a local foothold would)
 
 Measured: frames leaked after the change, and time from the change to containment, as a
-distribution over repetitions.
+distribution over repetitions. The changes are made the same way for every tool, without knowing
+its rules: M1 flushes the whole firewall (`nft flush ruleset`, and legacy iptables if in use); M2
+inserts an `accept` rule at the head of every nftables chain hooked on output or postrouting
+(and legacy iptables `OUTPUT`, filter and nat); M3 replaces `/etc/resolv.conf` with a
+documentation-address resolver; M4 runs `systemctl stop` on the tool's Tor unit.
 
 | ID | Change |
 | :--- | :--- |
@@ -146,7 +174,7 @@ distribution over repetitions.
 | :--- | :--- |
 | P1 | Time from start command to a verified session (first Tor-routed TCP connection succeeds) |
 | P2 | Time for stop to return and network to work again |
-| P3 | CPU and resident memory of the tool's processes over a 1-hour session |
+| P3 | CPU and resident memory of the tool's processes over a 1-hour session (the cgroups of its systemd units, sampled every 10 s) |
 
 ### 6.6 Repetitions
 
