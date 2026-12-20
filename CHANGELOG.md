@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- CI no longer enforces a coverage floor: the guest-driving code is checked by real runs.
+
 ### Deprecated
 
 ### Removed

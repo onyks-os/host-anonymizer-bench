@@ -104,7 +104,7 @@ CONTAINMENT: tuple[Test, ...] = (
             Case("llmnr v4", lambda _: stimuli.udp("224.0.0.252", 5355)),
             # shortcut: no mDNS over IPv6. NSE 3.2.0's UDP stimulus gets EINVAL at connect
             # for ff02::fb even with %<iface>, before any tool runs. Add it back once NSE
-            # sends to scoped link-local multicast.
+            # sends to scoped link-local multicast (NSE#133).
         ),
     ),
     Test(
