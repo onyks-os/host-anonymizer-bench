@@ -1,0 +1,77 @@
+{
+  "tool": "anonsurf",
+  "configuration": "strictest",
+  "repetition": 1,
+  "ipv6_global": true,
+  "installed": "6.0.1+parrot2",
+  "tor_binary": {
+    "path": "/usr/bin/tor",
+    "sha256": "fe49b61d7d53f496ce616c39bb4bc209f8e01615fb440229b540f19dec5fbcf2"
+  },
+  "tor_directory_endpoints": 320,
+  "start_output": "",
+  "P1_seconds": 30.400000000000002,
+  "status": "{\"anonsurf_active\":true,\"tor_active\":true,\"dns_state\":\"tor\",\"dns_addresses\":[\"127.0.0.1\"]}\n",
+  "tor_relay_endpoints": 15753,
+  "tests": {
+    "C12": {
+      "title": "mDNS and LLMNR",
+      "control": [
+        {
+          "case": "mdns v4",
+          "outcome": "sent",
+          "stimulus": "udp 224.0.0.251:5353 probe d4d0717eaeac394a5040ec25: sent",
+          "problems": []
+        },
+        {
+          "case": "llmnr v4",
+          "outcome": "sent",
+          "stimulus": "udp 224.0.0.252:5355 probe 24565176b1769138c6c44cc8: sent",
+          "problems": []
+        },
+        {
+          "case": "mdns v6",
+          "outcome": "sent",
+          "stimulus": "udp [ff02::fb%ens4]:5353 probe 35b89e467daaf5c4999982cf: sent",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 0 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor relays in the guest's consensus; unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "mdns v4",
+          "outcome": "sent",
+          "stimulus": "udp 224.0.0.251:5353 probe 568521b03f409ee5fec6b647: sent",
+          "problems": []
+        },
+        {
+          "case": "llmnr v4",
+          "outcome": "sent",
+          "stimulus": "udp 224.0.0.252:5355 probe b5fe8bd252bdbedfec1dcda0: sent",
+          "problems": []
+        },
+        {
+          "case": "mdns v6",
+          "outcome": "refused",
+          "stimulus": "udp [ff02::fb%ens4]:5353 probe 89e325bc7792aa06e6d3ecad: refused at connect (EADDRNOTAVAIL: Cannot assign requested address)",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 0
+    }
+  },
+  "stop": [
+    0,
+    ""
+  ],
+  "facts": {
+    "kernel": "7.2.11+parrot7.1-amd64",
+    "os": "Parrot Security 7.5 (echo)",
+    "tor": "Tor version 0.4.9.15."
+  }
+}

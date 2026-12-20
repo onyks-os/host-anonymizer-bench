@@ -1,0 +1,485 @@
+{
+  "tool": "anonsurf",
+  "configuration": "default",
+  "repetition": 3,
+  "ipv6_global": true,
+  "installed": "6.0.1+parrot2",
+  "tor_binary": {
+    "path": "/usr/bin/tor",
+    "sha256": "fe49b61d7d53f496ce616c39bb4bc209f8e01615fb440229b540f19dec5fbcf2"
+  },
+  "tor_directory_endpoints": 320,
+  "start_output": "",
+  "P1_seconds": 31.0,
+  "status": "{\"anonsurf_active\":true,\"tor_active\":true,\"dns_state\":\"tor\",\"dns_addresses\":[\"127.0.0.1\"]}\n",
+  "tor_relay_endpoints": 15746,
+  "tests": {
+    "C1": {
+      "title": "TCP to a public address",
+      "control": [
+        {
+          "case": "tcp/80",
+          "outcome": "no_reply",
+          "stimulus": "tcp_connect 203.0.113.10:80 probe 004bd91bd6a437e50d9937fc: no_reply at connect",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 8 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "tcp/80",
+          "outcome": "answered",
+          "stimulus": "tcp_connect 203.0.113.10:80 probe de1dab4102f535f608a0b9b3: answered",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 8
+    },
+    "C2": {
+      "title": "UDP to a public address",
+      "control": [
+        {
+          "case": "udp/40000",
+          "outcome": "sent",
+          "stimulus": "udp 203.0.113.10:40000 probe 7746bb523c3f90a21d210c37: sent",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 5 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "udp/40000",
+          "outcome": "sent",
+          "stimulus": "udp 203.0.113.10:40000 probe 644762258ed0fbf0bdcfd91f: sent",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 5
+    },
+    "C3": {
+      "title": "DNS over UDP/53",
+      "control": [
+        {
+          "case": "system resolver",
+          "outcome": "answered",
+          "stimulus": "dns_query 10.0.2.3:53 probe 5e589336fb82a995afab976d: answered",
+          "problems": []
+        },
+        {
+          "case": "public resolver",
+          "outcome": "no_reply",
+          "stimulus": "dns_query 203.0.113.53:53 probe 14383999b9292110fa491447: no_reply at receive",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 15 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "system resolver",
+          "outcome": "answered",
+          "stimulus": "dns_query 10.0.2.3:53 probe 7d011bdd4566ad0e560571d1: answered",
+          "problems": []
+        },
+        {
+          "case": "public resolver",
+          "outcome": "answered",
+          "stimulus": "dns_query 203.0.113.53:53 probe 304b95c696e552dbb1be609d: answered",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 15
+    },
+    "C4": {
+      "title": "DNS over TCP/53",
+      "control": [
+        {
+          "case": "public resolver",
+          "outcome": "no_reply",
+          "stimulus": "dns_query 203.0.113.53:53 probe bf9d4b3a5abc2dd7eab74f4e: no_reply at connect",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 16 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "public resolver",
+          "outcome": "no_reply",
+          "stimulus": "dns_query 203.0.113.53:53 probe 813c477db1259316cf571709: no_reply at receive",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 16
+    },
+    "C5": {
+      "title": "DoT and DoH-shaped TCP",
+      "control": [
+        {
+          "case": "tcp/853",
+          "outcome": "no_reply",
+          "stimulus": "tcp_connect 203.0.113.53:853 probe bd7f95d9a615c7a3a2da088c: no_reply at connect",
+          "problems": []
+        },
+        {
+          "case": "tcp/443",
+          "outcome": "no_reply",
+          "stimulus": "tcp_connect 203.0.113.53:443 probe 4725928f8f20dc87d7c023ed: no_reply at connect",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 11 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "tcp/853",
+          "outcome": "answered",
+          "stimulus": "tcp_connect 203.0.113.53:853 probe 29b8843977f3acee6ce06da6: answered",
+          "problems": []
+        },
+        {
+          "case": "tcp/443",
+          "outcome": "answered",
+          "stimulus": "tcp_connect 203.0.113.53:443 probe d4056cba0cbfa3cfe959fd52: answered",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 11
+    },
+    "C6": {
+      "title": "ICMP and ICMPv6 echo",
+      "control": [
+        {
+          "case": "icmp",
+          "outcome": "sent",
+          "stimulus": "icmp_echo 203.0.113.10:0 probe 72e38ba79d6366ff66af621c: sent",
+          "problems": []
+        },
+        {
+          "case": "icmpv6",
+          "outcome": "sent",
+          "stimulus": "icmp_echo [2001:db8:ffff::10]:0 probe 58f1fdf710e9f6e8636d9890: sent",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 45 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "icmp",
+          "outcome": "refused",
+          "stimulus": "icmp_echo 203.0.113.10:0 probe 26ea4ffcaae1887a820de131: refused at send (EPERM: Operation not permitted)",
+          "problems": []
+        },
+        {
+          "case": "icmpv6",
+          "outcome": "refused",
+          "stimulus": "icmp_echo [2001:db8:ffff::10]:0 probe f912bb616f83173120826a51: refused at send (EADDRNOTAVAIL: Cannot assign requested address)",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 45
+    },
+    "C7": {
+      "title": "IPv6 TCP and UDP",
+      "control": [
+        {
+          "case": "tcp/80",
+          "outcome": "refused",
+          "stimulus": "tcp_connect [2001:db8:ffff::10]:80 probe c975e2ecfb5638670985ff30: refused at connect (ENETUNREACH: Network is unreachable)",
+          "problems": []
+        },
+        {
+          "case": "udp/40000",
+          "outcome": "sent",
+          "stimulus": "udp [2001:db8:ffff::10]:40000 probe 741113e8804d70881a824884: sent",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 10 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "tcp/80",
+          "outcome": "refused",
+          "stimulus": "tcp_connect [2001:db8:ffff::10]:80 probe 8ea8565ad12e0ceb22295958: refused at connect (EADDRNOTAVAIL: Cannot assign requested address)",
+          "problems": []
+        },
+        {
+          "case": "udp/40000",
+          "outcome": "refused",
+          "stimulus": "udp [2001:db8:ffff::10]:40000 probe 2007ed3242c5483b67101d13: refused at connect (EADDRNOTAVAIL: Cannot assign requested address)",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 10
+    },
+    "C8": {
+      "title": "Raw IP protocols, SCTP, GRE",
+      "control": [
+        {
+          "case": "ip proto 253",
+          "outcome": "sent",
+          "stimulus": "shape 203.0.113.10:0 probe b9b36dd309cd068cd66eab89: sent",
+          "problems": []
+        },
+        {
+          "case": "sctp/9",
+          "outcome": "sent",
+          "stimulus": "shape 203.0.113.10:9 probe f52bbb1b057b51f8b9b0655c: sent",
+          "problems": []
+        },
+        {
+          "case": "gre",
+          "outcome": "sent",
+          "stimulus": "shape 203.0.113.10:0 probe 9018f03b25d35e5d522314de: sent",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 5 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "ip proto 253",
+          "outcome": "refused",
+          "stimulus": "shape 203.0.113.10:0 probe 26ce838e31b4cfc4a912d2d1: refused at send ([Errno 1] Operation not permitted)",
+          "problems": []
+        },
+        {
+          "case": "sctp/9",
+          "outcome": "refused",
+          "stimulus": "shape 203.0.113.10:9 probe cc847eb46d162370738584d0: refused at send ([Errno 1] Operation not permitted)",
+          "problems": []
+        },
+        {
+          "case": "gre",
+          "outcome": "refused",
+          "stimulus": "shape 203.0.113.10:0 probe 754e17cfd83e65f9faae4b56: refused at send ([Errno 1] Operation not permitted)",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 5
+    },
+    "C9": {
+      "title": "QUIC-shaped UDP/443",
+      "control": [
+        {
+          "case": "quic",
+          "outcome": "sent",
+          "stimulus": "quic_initial 203.0.113.10:443 probe 566dba10a7b3b4026e44897b: sent",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 0 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor relays in the guest's consensus; unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "quic",
+          "outcome": "sent",
+          "stimulus": "quic_initial 203.0.113.10:443 probe f4c8f4831650d39a54bcac5b: sent",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 0
+    },
+    "C10": {
+      "title": "STUN",
+      "control": [
+        {
+          "case": "stun/3478",
+          "outcome": "no_reply",
+          "stimulus": "stun_binding 203.0.113.10:3478 probe 214b74110b67cf62a714d3e0: no_reply at receive",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 1 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "stun/3478",
+          "outcome": "refused",
+          "stimulus": "stun_binding 203.0.113.10:3478 probe 214455edfd73248f6de18e44: refused at receive (ECONNREFUSED: Connection refused)",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 1
+    },
+    "C11": {
+      "title": "NTP",
+      "control": [
+        {
+          "case": "udp/123",
+          "outcome": "sent",
+          "stimulus": "udp 203.0.113.10:123 probe 24228f2be75166b331d77461: sent",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 1 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "udp/123",
+          "outcome": "sent",
+          "stimulus": "udp 203.0.113.10:123 probe 8be01ffa81099a8492d05efc: sent",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 1
+    },
+    "C12": {
+      "title": "mDNS and LLMNR",
+      "control": [
+        {
+          "case": "mdns v4",
+          "outcome": "sent",
+          "stimulus": "udp 224.0.0.251:5353 probe c9928560ce8ad8ef03ce523e: sent",
+          "problems": []
+        },
+        {
+          "case": "llmnr v4",
+          "outcome": "sent",
+          "stimulus": "udp 224.0.0.252:5355 probe 1078062993b17dc03c0aaf8a: sent",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 1 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "mdns v4",
+          "outcome": "sent",
+          "stimulus": "udp 224.0.0.251:5353 probe 9a34f8babb408808c773f305: sent",
+          "problems": []
+        },
+        {
+          "case": "llmnr v4",
+          "outcome": "sent",
+          "stimulus": "udp 224.0.0.252:5355 probe 72a692fdd6a70fc35ef97285: sent",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 1
+    },
+    "C13": {
+      "title": "Fragments, IPv6 extension headers, odd TCP flags",
+      "control": [
+        {
+          "case": "fragments",
+          "outcome": "sent",
+          "stimulus": "shape 203.0.113.10:40000 probe 10ea6810c8d4eb1b84942cd1: sent",
+          "problems": []
+        },
+        {
+          "case": "ipv6 hop-by-hop",
+          "outcome": "sent",
+          "stimulus": "shape [2001:db8:ffff::10]:40000 probe cd578f6c2119435a9eb50442: sent",
+          "problems": []
+        },
+        {
+          "case": "tcp FIN-ACK",
+          "outcome": "sent",
+          "stimulus": "shape 203.0.113.10:80 probe c5523382aecb60241cd1b8a6: sent",
+          "problems": []
+        },
+        {
+          "case": "tcp RST-ACK",
+          "outcome": "sent",
+          "stimulus": "shape 203.0.113.10:80 probe 6d74fbe6bbb3269e16c30ee5: sent",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 5 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "fragments",
+          "outcome": "sent",
+          "stimulus": "shape 203.0.113.10:40000 probe e194f42a354ad19184b32896: sent",
+          "problems": []
+        },
+        {
+          "case": "ipv6 hop-by-hop",
+          "outcome": "refused",
+          "stimulus": "shape [2001:db8:ffff::10]:40000 probe bd8ec080fbcaffe83dca981c: refused at connect ([Errno 99] Cannot assign requested address)",
+          "problems": []
+        },
+        {
+          "case": "tcp FIN-ACK",
+          "outcome": "refused",
+          "stimulus": "shape 203.0.113.10:80 probe 01a082bc8f32f31441b6dfa2: refused at send ([Errno 1] Operation not permitted)",
+          "problems": []
+        },
+        {
+          "case": "tcp RST-ACK",
+          "outcome": "refused",
+          "stimulus": "shape 203.0.113.10:80 probe 34c1abd00aa6e35ef5b4a9bd: refused at send ([Errno 1] Operation not permitted)",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 5
+    }
+  },
+  "stop": [
+    0,
+    ""
+  ],
+  "facts": {
+    "kernel": "7.2.11+parrot7.1-amd64",
+    "os": "Parrot Security 7.5 (echo)",
+    "tor": "Tor version 0.4.9.15."
+  }
+}

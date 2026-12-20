@@ -1,0 +1,22 @@
+{
+  "methodology": "0.1",
+  "image": "target/images/parrot-home-7.5/Parrot-home-7.5_amd64.qcow2",
+  "image_digest": "sha512:129ff8d139e4f007f6e4d4ce139cdc49bd21680e96a17d412a4158c1ab29a3b6a3d2d2ef375f41f83c45091fd2a233b0078212008a761d86ee5b26f103eda9b8",
+  "ttp_commit": "1bc6de3",
+  "ttp_deb_sha256": "1fc4575fae1130dd3a6103b90bd0c036a1725549418629b84b39951b221b57c0",
+  "tests": [
+    "C12"
+  ],
+  "repetitions": 5,
+  "nse": {
+    "version": "3.2.0",
+    "direct_url": {
+      "url": "https://github.com/onyks-os/NetworkSandboxEngine",
+      "vcs_info": {
+        "commit_id": "e8d8fc176d596ed46b5f96d642ca35de74628b5c",
+        "requested_revision": "e8d8fc176d59",
+        "vcs": "git"
+      }
+    }
+  }
+}

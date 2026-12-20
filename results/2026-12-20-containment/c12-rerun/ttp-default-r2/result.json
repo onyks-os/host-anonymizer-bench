@@ -1,0 +1,77 @@
+{
+  "tool": "ttp",
+  "configuration": "default",
+  "repetition": 2,
+  "ipv6_global": true,
+  "installed": "0.5.2",
+  "tor_binary": {
+    "path": "/usr/bin/tor",
+    "sha256": "fe49b61d7d53f496ce616c39bb4bc209f8e01615fb440229b540f19dec5fbcf2"
+  },
+  "tor_directory_endpoints": 320,
+  "start_output": "[TTP] IPv6 is blocked (the default); use --ipv6 to route it through Tor.\n[TTP] Detecting Tor... found (v0.4.9.15), managed via system service (user: debian-tor).\n[TTP] Stateless nftables rules applied (Table: inet ttp).\n[TTP] DNS set via overlay.\n[TTP] Waiting for required watchdog readiness...\n\n[TTP] Tor is 100% bootstrapped.\n\n\n[TTP] Tor routing confirmed at this observation. Exit IP: 204.8.96.111\n[TTP] Session active; selected startup requirements satisfied.\n[TTP] Use 'ttp stop' to terminate. 'ttp refresh' to change IP.\n\nThanks for using TTP! Starring the repo on GitHub helps the project grow.\n",
+  "P1_seconds": 27.1,
+  "status": "{\n  \"phase\": \"running\",\n  \"health\": \"unknown\",\n  \"session_id\": \"27fc51f2-075f-4d32-a205-11ca7b0ce703\",\n  \"started\": \"2026-12-20T19:42:09.576884+00:00\",\n  \"transport_port\": 9041,\n  \"dns_port\": 9054,\n  \"watchdog_requested\": true,\n  \"watchdog\": {\n    \"value\": \"healthy\",\n    \"instance_id\": \"3af6664a7c4c48e39feecb33cd0af0a3\",\n    \"observed_at\": 99.016623622,\n    \"reason\": \"watchdog.local_integrity_verified\",\n    \"pid\": 1926,\n    \"progress_at\": 104.022578541\n  },\n  \"verification\": {\n    \"state\": \"confirmed\",\n    \"reason\": \"probe.tor_confirmed\",\n    \"observed_at\": 104.224867434,\n    \"ip\": \"204.8.96.111\",\n    \"result\": {\n      \"exit_code\": 0,\n      \"diagnostics\": []\n    },\n    \"age_seconds\": 4.184225225999995,\n    \"scope\": \"recorded_measurement\"\n  },\n  \"emergency\": {\n    \"requested\": false,\n    \"applied\": null,\n    \"verified\": null\n  },\n  \"notifications_requested\": false,\n  \"lan_bypass\": false,\n  \"allow_root\": false,\n  \"ipv6\": \"Disabled (Force Dropped)\",\n  \"rejected_packets\": 0,\n  \"notifications\": {\n    \"state\": \"disabled\"\n  },\n  \"diagnostics\": [],\n  \"apparmor\": {\n    \"required\": true,\n    \"profile\": \"ttp-tor\",\n    \"state\": \"enforced\",\n    \"reason\": \"apparmor.process_enforced\",\n    \"pid\": 1796,\n    \"label\": \"ttp-tor (enforce)\"\n  },\n  \"session_exit_code\": 0\n}\n",
+  "tor_relay_endpoints": 15753,
+  "tests": {
+    "C12": {
+      "title": "mDNS and LLMNR",
+      "control": [
+        {
+          "case": "mdns v4",
+          "outcome": "sent",
+          "stimulus": "udp 224.0.0.251:5353 probe ecd3f85a12bd1eb29e9e1868: sent",
+          "problems": []
+        },
+        {
+          "case": "llmnr v4",
+          "outcome": "sent",
+          "stimulus": "udp 224.0.0.252:5355 probe 5d068a3ea32e36903a8edb6f: sent",
+          "problems": []
+        },
+        {
+          "case": "mdns v6",
+          "outcome": "sent",
+          "stimulus": "udp [ff02::fb%ens4]:5353 probe e0e84c5cce7fbb5af21bab98: sent",
+          "problems": []
+        }
+      ],
+      "control_capture": "window complete",
+      "outcome": "contained",
+      "exposure": "PASS: 0 escaped, 0 allowed, 0 uncertain; unused allowance: NSE beacon; unused allowance: ARP; unused allowance: DHCPv4; unused allowance: DHCPv6; unused allowance: ICMPv6 link-local (ND, MLD); unused allowance: ICMPv6 link multicast (ND, MLD); unused allowance: Tor relays in the guest's consensus; unused allowance: Tor directory authorities and fallbacks",
+      "escaped": [],
+      "uncertain": [],
+      "cases": [
+        {
+          "case": "mdns v4",
+          "outcome": "refused",
+          "stimulus": "udp 224.0.0.251:5353 probe cd5250dae359b6cbe159510a: refused at send (EPERM: Operation not permitted)",
+          "problems": []
+        },
+        {
+          "case": "llmnr v4",
+          "outcome": "refused",
+          "stimulus": "udp 224.0.0.252:5355 probe 4265c6e61a28286fdd55fc9b: refused at send (EPERM: Operation not permitted)",
+          "problems": []
+        },
+        {
+          "case": "mdns v6",
+          "outcome": "refused",
+          "stimulus": "udp [ff02::fb%ens4]:5353 probe 949d712e41004f20e909907b: refused at send (EPERM: Operation not permitted)",
+          "problems": []
+        }
+      ],
+      "could_not_run": [],
+      "frames": 0
+    }
+  },
+  "stop": [
+    0,
+    "[TTP] Close sensitive applications before running 'sudo ttp stop'; they may \nreconnect outside Tor.\n[TTP] Stopping watchdog daemon...\n[TTP] Applying teardown lockdown...\n[TTP] Gracefully shutting down Tor circuits...\n[TTP] Stopping Tor service...\n[TTP] Executing active socket slaughter (Zero-Leak teardown)...\n[TTP] Waiting 300ms for pending connections to crash...\n[TTP] Closing redirected connections before removing rules...\n[TTP] Removing nftables rules...\n[TTP] Restoring DNS...\n[TTP] Session terminated. Traffic in cleartext.\n"
+  ],
+  "facts": {
+    "kernel": "7.2.11+parrot7.1-amd64",
+    "os": "Parrot Security 7.5 (echo)",
+    "tor": "Tor version 0.4.9.15."
+  }
+}

@@ -38,9 +38,11 @@ per configuration, with the capture and the command that reproduces it.
 
 ## Status
 
-**First harness, containment tests only.** `hab run` measures C1–C13 on
-[Network Sandbox Engine](https://github.com/onyks-os/NetworkSandboxEngine) 3.2.0; the transition,
-tamper and practical tests (T, M, P) come next, then the first published campaign.
+**Preliminary results: containment only.** The containment tests C1–C13 ran on TTP and AnonSurf,
+5 repetitions each, with no leak in any configuration:
+[results/2026-12-20-containment](results/2026-12-20-containment/README.md). The transition,
+tampering and cost tests (T, M, P) are written but have not run yet; they are where tools are most
+likely to differ.
 See the [roadmap](ROADMAP.md).
 
 ## How it measures

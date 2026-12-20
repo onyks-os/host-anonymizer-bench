@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `hab run` and `hab report`: containment tests C1–C13 in fresh Parrot 7.5 guests on NSE 3.2.0,
   with a positive control per test, Tor allowed by consensus relays plus the authorities and
   fallbacks of the guest's own `tor` binary, and only frames the guest sends judged.
+- Preliminary results of the containment tests, `results/2026-12-20-containment/`.
 - Transition, tampering and cost tests (T1–T9, M1–M4, P1–P3) in `hab run --tests`, not yet run.
 - `campaign.json` records the NSE the campaign ran on, with its commit when installed from git.
 - Pins: TTP commit `1bc6de3`, the Parrot image used without preparation, NSE `==3.2.0`.
