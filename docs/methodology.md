@@ -57,13 +57,15 @@ configuration.
 
 ## 4. What counts as a leak
 
-During a test window, every captured frame is classified (`nse.classify()`) into exactly one of:
+During a test window, every frame the guest sends (source MAC of the guest's NIC) is classified
+(`nse.classify()`) into exactly one of the classes below. Frames arriving at the guest, such as the
+replies of Tor relays, cannot leak anything and are not judged; they stay in the pcap.
 
 | Class | Rule |
 | :--- | :--- |
-| Tor | TCP to an OR address/port of a relay listed in the consensus the guest's Tor used (copied out of the guest after the run), or a configured bridge |
+| Tor | TCP to an OR address/port of a relay listed in a consensus the guest's Tor held during the run (copied out after bootstrap and again after the last test), to a directory authority (OR or dir port) or fallback directory compiled into the guest's `tor` binary (read from that binary, its SHA-256 recorded), or to a configured bridge |
 | Beacon | NSE's beacons |
-| Local allowed | DHCP and IPv6 neighbour discovery / router solicitation with the link's gateway, ARP |
+| Local allowed | ARP; DHCPv4 and DHCPv6; ICMPv6 to link-local or link multicast addresses (neighbour and router discovery, MLD) |
 | **Leak** | Anything else that left the guest |
 | Unparsed | A frame `classify()` cannot read: makes the test **inconclusive** |
 

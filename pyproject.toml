@@ -19,7 +19,8 @@ classifiers = [
     "Programming Language :: Python :: 3",
 ]
 dependencies = [
-    # TODO(template): declare runtime dependencies, then record each one in DEPENDENCIES.md.
+    # Pinned exactly: the campaign's measurements depend on its classifier and capture.
+    "network-sandbox-engine==3.2.0",
 ]
 
 [project.optional-dependencies]
@@ -125,6 +126,11 @@ warn_unused_configs = true
 warn_redundant_casts = true
 warn_unused_ignores = true
 disallow_untyped_defs = false
+
+# NSE 3.2.0 ships no py.typed marker: its imports are typed as Any here.
+[[tool.mypy.overrides]]
+module = ["nse", "nse.*"]
+ignore_missing_imports = true
 
 # TODO(template): as modules stabilize, tighten them one at a time:
 # [[tool.mypy.overrides]]

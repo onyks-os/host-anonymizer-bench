@@ -24,7 +24,8 @@ is described here is a change to the public interface and must follow
 
 | Command | Description | Requires privileges |
 | :------ | :---------- | :------------------ |
-| <!-- TODO(template): one row per command. --> | | |
+| `hab run [--tools ttp,anonsurf] [--configs default,strictest] [--tests C1,…] [--reps 5] [--out DIR]` | Boot a fresh guest per tool, configuration and repetition; run each test's positive control, start the tool, run the tests, judge; write the results and print the table | No root. Needs `/dev/kvm`, QEMU, `edk2-ovmf`, and the pinned image and TTP package under `target/` |
+| `hab report CAMPAIGN_DIR` | Print the results table (Markdown) of a campaign from its `result.json` files | None |
 
 ### Global Options
 
@@ -39,7 +40,7 @@ is described here is a change to the public interface and must follow
 
 | Key | Type | Default | Description |
 | :-- | :--- | :------ | :---------- |
-| <!-- TODO(template): every configuration key and environment variable read by the program. --> | | | |
+| none | | | Everything a campaign depends on is pinned in `hab/pins.py` and the tool pages, not configurable |
 
 Precedence: command-line flags override environment variables, which override the configuration file,
 which overrides built-in defaults.
@@ -53,14 +54,12 @@ which overrides built-in defaults.
 | `0`  | Success. |
 | `1`  | Generic error. |
 | `2`  | Invalid usage or arguments. |
-| <!-- TODO(template): project-specific codes. --> | |
 
 ---
 
 ## 4. Programmatic API
 
-<!-- TODO(template): the public, supported entry points. Anything not listed here is internal and may
-     change without a major version bump. -->
+None yet: only the command line is supported.
 
 ---
 
@@ -68,15 +67,20 @@ which overrides built-in defaults.
 
 | Path | Purpose | Lifetime |
 | :--- | :------ | :------- |
-| <!-- TODO(template): every path the program reads, writes, or creates. --> | | |
+| `target/images/parrot-home-7.5/Parrot-home-7.5_amd64.qcow2` | The pinned guest image, read-only; its SHA-512 is checked first | Downloaded by hand ([guest-image.md](guest-image.md)) |
+| `target/packages/transparent-tor-proxy_0.5.2_all.deb` | The pinned TTP package; its SHA-256 is checked first | Built by hand ([tools/ttp.md](tools/ttp.md)) |
+| `target/runs/<UTC time>/campaign.json` | What the campaign was pinned to | Kept until deleted by hand |
+| `target/runs/<UTC time>/<tool>-<config>-r<n>/` | One run: `result.json`, every capture (`capture-N.pcap`), the copied consensuses, the guest console and QEMU logs, the run's disk overlay | Kept until deleted by hand |
 
 ---
 
 ## 6. External Network Endpoints
 
-<!-- TODO(template): one row per host the program contacts. If none, write a single row that says
-     "none" explicitly — users checking for telemetry look here first. -->
+`hab` itself contacts no host. The guests it boots do, through QEMU's user-mode network: the
+Debian/Parrot mirrors (`apt-get update` before installing TTP), the Tor network once a tool starts,
+and `check.torproject.org` to confirm the session goes through Tor. Test stimuli go only to
+documentation addresses (RFC 5737, RFC 3849), which nothing on the Internet answers.
 
 | Endpoint | Purpose | When contacted | Opt-out |
 | :------- | :------ | :------------- | :------ |
-| | | | |
+| none (from the host) | | | |

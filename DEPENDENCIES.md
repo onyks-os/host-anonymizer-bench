@@ -16,7 +16,7 @@ policies governing how dependencies are selected, pinned, monitored, and upgrade
 
 | Package | Version constraint | License | Purpose | Security justification |
 | :------ | :----------------- | :------ | :------ | :--------------------- |
-| <!-- TODO(template): one row per direct runtime dependency. --> | | | | |
+| network-sandbox-engine | `==3.2.0` | MIT | Guest control (`nse.vm`), capture, stimuli, packet classifier, exposure judging | Pinned exactly: a campaign's results are only comparable under the same NSE; it runs QEMU as the invoking user, never as root |
 
 ### 1.2 Development Dependencies
 

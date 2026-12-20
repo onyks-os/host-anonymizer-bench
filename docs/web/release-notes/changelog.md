@@ -1,17 +1,34 @@
 # Release Notes & Changelog
 
-All notable changes to Host Anonymizer Bench (HAB) are documented here.
+All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
----
+## [Unreleased]
 
-<!-- TODO(template): keep this page in sync with the root CHANGELOG.md on every release.
-     `make docs-sync` copies the root changelog here. -->
+### Added
+
+- Initial project scaffold generated from
+  [OpenSSFTemplate](https://github.com/onyks-os/OpenSSFTemplate).
+- Methodology draft (`docs/methodology.md`), tool pages for TTP and AnonSurf,
+  ADR 0002 and the threat model draft.
+
+### Changed
+
+### Deprecated
+
+### Removed
+
+### Fixed
+
+### Security
 
 ## [0.1.0] - 2026-12-19
 
 ### Added
 
 - First release.
+
+[Unreleased]: https://github.com/onyks-os/host-anonymizer-bench/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/onyks-os/host-anonymizer-bench/releases/tag/v0.1.0

@@ -40,8 +40,9 @@ per configuration, with the capture and the command that reproduces it.
 
 ## Status
 
-**Methodology draft, no code yet.** The harness is built on
-[Network Sandbox Engine](https://github.com/onyks-os/NetworkSandboxEngine) and waits for NSE 3.2.
+**First harness, containment tests only.** `hab run` measures C1–C13 on
+[Network Sandbox Engine](https://github.com/onyks-os/NetworkSandboxEngine) 3.2.0; the transition,
+tamper and practical tests (T, M, P) come next, then the first published campaign.
 See the [roadmap](ROADMAP.md).
 
 ## How it measures

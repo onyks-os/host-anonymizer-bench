@@ -5,7 +5,8 @@ SPDX-License-Identifier: MIT
 
 # What HAB needs from NSE
 
-Checked on 2026-12-19 against NSE `main` (3.1.0 plus unreleased changes). `nse.vm`'s API does not
+Checked on 2026-12-19 against NSE `main` (3.1.0 plus unreleased changes); both gaps below are
+closed in NSE 3.2.0 (NSE PR #129), which HAB pins. `nse.vm`'s API does not
 change in 3.2. Each need of the [methodology](methodology.md) is mapped to the NSE API that meets
 it, or marked as a gap.
 

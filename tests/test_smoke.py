@@ -9,7 +9,7 @@ from __future__ import annotations
 import pytest
 
 import hab
-from hab.cli import EXIT_OK, build_parser, main
+from hab.cli import build_parser, main
 
 
 def test_version_is_exposed() -> None:
@@ -20,8 +20,10 @@ def test_parser_builds() -> None:
     assert build_parser().prog == "hab"
 
 
-def test_main_returns_success() -> None:
-    assert main([]) == EXIT_OK
+def test_a_command_is_required() -> None:
+    with pytest.raises(SystemExit) as excinfo:
+        main([])
+    assert excinfo.value.code == 2
 
 
 def test_version_flag_exits_zero(capsys: pytest.CaptureFixture[str]) -> None:

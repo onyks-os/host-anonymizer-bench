@@ -38,18 +38,17 @@ Done on 2026-12-19: all four steps passed. The decompressed image:
 | File | `Parrot-home-7.5_amd64.qcow2` (5.2 GiB on disk, QCOW2, 64 GiB virtual, no backing file) |
 | SHA-512 | `129ff8d139e4f007f6e4d4ce139cdc49bd21680e96a17d412a4158c1ab29a3b6a3d2d2ef375f41f83c45091fd2a233b0078212008a761d86ee5b26f103eda9b8` |
 
-## Preparation (to do, once NSE 3.2 is out)
+## Preparation: none
 
-In a disposable overlay of the decompressed image, keeping the original read-only:
+The verified official image is the base as is. Checked on 2026-12-20, it already has what NSE's
+`vm.Machine` needs: the QEMU guest agent runs at boot with `guest-exec` allowed, and Python 3.13.5
+and `setpriv` are present. It boots only with UEFI (OVMF, `edk2-ovmf` on the host) in about 12 s,
+to `graphical.target`, with AppArmor on and NetworkManager managing the NIC. It ships AnonSurf
+6.0.1+parrot2 and tor 0.4.9.15; the kernel is `7.2.11+parrot7.1-amd64`.
 
-- install `qemu-guest-agent` (with `guest-exec` allowed) and make sure `python3` is present: NSE's
-  `vm.Machine` controls the guest and sends beacons through them;
-- boot to a headless `multi-user.target`;
-- keep NetworkManager, AppArmor and the distribution's security settings as shipped;
-- check the AnonSurf packages against the pin in [tools/anonsurf.md](tools/anonsurf.md);
-- shut down, flatten the overlay into a standalone qcow2 (`qemu-img convert`), and pin its SHA-512
-  here.
+Not changing the image means there is no prepared image to trust: anyone can repeat the campaign
+from the download and the checksum above. `hab run` checks that SHA-512 before every campaign.
 
-Each tool is installed in the per-run overlay, never in the prepared image, so no tool sees
+Each tool is installed in the per-run overlay, never in the base image, so no tool sees
 another's leftovers. AnonSurf, which ships with Parrot, stays installed but disabled while TTP is
 measured.

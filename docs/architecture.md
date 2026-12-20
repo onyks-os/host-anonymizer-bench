@@ -24,12 +24,15 @@ contributors and for reviewers assessing the design; end-user instructions live 
 
 ## 1. Project Goal
 
-<!-- TODO(template): state the goal in two or three sentences, and the non-goals immediately after.
-     A reader must be able to tell from this section whether the project fits their problem. -->
+Measure, the same way for every tool, what traffic of a Linux host leaves outside Tor while a
+host-level anonymizer runs. Each result is reproducible from pinned inputs and backed by a capture
+taken outside the guest.
 
 **Non-goals:**
 
-- <!-- TODO(template) -->
+- No score or ranking across tests.
+- No testing of the tools' Tor itself (circuits, relays): only what leaves the host.
+- No guest image of our own: the official one, verified, is the base.
 
 ---
 
@@ -37,37 +40,53 @@ contributors and for reviewers assessing the design; end-user instructions live 
 
 ```mermaid
 flowchart TD
-    CLI["Interface layer"] --> Core["Core logic"]
-    Core --> Adapters["System adapters"]
-    Adapters --> External["External systems"]
+    CLI["cli"] --> Runner["runner"]
+    CLI --> Report["report"]
+    Runner --> Measure["measure"]
+    Runner --> Tools["tools"]
+    Runner --> Consensus["consensus"]
+    Measure --> Catalog["catalog"]
+    Runner --> NSE["NSE: vm, stimuli, exposure"]
+    Measure --> NSE
 ```
 
-<!-- TODO(template): describe each layer, and state the dependency rule between them (which layer is
-     allowed to import which). This rule is what `make lint` enforces. -->
-
-| Layer | Responsibility | May depend on |
-| :---- | :------------- | :------------ |
-| Interface | Argument parsing, presentation | Core |
-| Core | Business logic, pure functions | — |
-| Adapters | I/O, subprocesses, network, filesystem | Core |
+| Layer | Modules | May depend on |
+| :---- | :------ | :------------ |
+| Interface | `cli`, `report` | everything below |
+| Orchestration | `runner` | measure, tools, consensus, pins, NSE |
+| Core | `measure`, `catalog`, `consensus`, `tools`, `pins` | NSE; `consensus` and `report` are pure |
 
 ---
 
 ## 3. Module Details
 
-### `hab/<module>.py`
-
-<!-- TODO(template): one subsection per module. For each, document: responsibility, public functions,
-     invariants it maintains, and failure modes. -->
+| Module | Responsibility | Fails how |
+| :----- | :------------- | :-------- |
+| `pins` | Image, firmware, TTP commit and package digest, methodology version | — |
+| `catalog` | Tests C1–C13: each case's stimulus and whether it runs as `user` or `root` | `select()` refuses unknown IDs |
+| `tools` | Per tool: install, version check, configurations, start, stop, status, Tor data directory | Version mismatch raises: a run never measures an unpinned version |
+| `consensus` | OR endpoints from a consensus; authorities and fallbacks from a `tor` binary | Empty result raises: never an empty allow-list |
+| `measure` | Positive control, one test's capture window (guest-sent frames only), judging into an outcome | — |
+| `runner` | One run in a fresh guest, end to end; writes `result.json` | Any exception is recorded in the result as `error`: the run counts as inconclusive |
+| `report` | Results table from result files | — |
+| `cli` | `hab run`, `hab report` | Image or package digest mismatch stops before any run |
 
 ---
 
 ## 4. Data & Control Flow
 
-<!-- TODO(template): walk through the primary execution path end to end, numbered. Include what
-     happens on failure at each step. -->
-
-1. <!-- TODO -->
+1. `hab run` checks the image SHA-512 and the TTP package SHA-256, and writes `campaign.json`.
+2. Per repetition, tool and configuration, `runner.run` boots a fresh overlay of the image (UEFI,
+   user-mode network with an IPv6 prefix) and waits for the guest agent.
+3. It installs the tool and checks its version, copies the guest's `tor` binary to read its
+   authorities and fallbacks, then runs every test's positive control with no tool running.
+4. It starts the tool, waits until a request as `user` goes through Tor (P1), and copies the
+   consensus.
+5. Each test with a passing control is sent under capture; frames the guest sends are kept.
+6. The consensus is copied again; every window is judged against the union of relays, the
+   directories, and the local allowances.
+7. The tool is stopped, guest facts recorded, `result.json` written. A failure at any step is
+   recorded as `error`.
 
 ---
 

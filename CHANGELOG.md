@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   [OpenSSFTemplate](https://github.com/onyks-os/OpenSSFTemplate).
 - Methodology draft (`docs/methodology.md`), tool pages for TTP and AnonSurf,
   ADR 0002 and the threat model draft.
+- `hab run` and `hab report`: containment tests C1–C13 in fresh Parrot 7.5 guests on NSE 3.2.0,
+  with a positive control per test, Tor allowed by consensus relays plus the authorities and
+  fallbacks of the guest's own `tor` binary, and only frames the guest sends judged.
+- Pins: TTP commit `1bc6de3`, the Parrot image used without preparation, NSE `==3.2.0`.
 
 ### Changed
 

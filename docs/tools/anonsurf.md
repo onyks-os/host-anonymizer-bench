@@ -17,7 +17,7 @@ Parrot OS's host-level anonymizer, maintained by the Parrot Security team. GPL-3
 | :--- | :--- |
 | Release | **6.0.1+parrot2**, the latest on 2026-12-19 (Parrot archive and source tag) |
 | Source tag | `debian/6.0.1+parrot2`, commit `7185a7846cfc11765736df7792fd8df38c41bd30` (2026-09-25) |
-| Packages | `anonsurf`, `anonsurf-cli` `6.0.1+parrot2` amd64, from `deb.parrot.sh/parrot/pool/main/a/anonsurf/`. <!-- TODO: SHA-256 of each .deb, from the archive's signed Release/Packages --> |
+| Packages | `anonsurf`, `anonsurf-cli` `6.0.1+parrot2` amd64, from `deb.parrot.sh/parrot/pool/main/a/anonsurf/`. Preinstalled in the pinned guest image, so the image's SHA-512 ([guest-image.md](../guest-image.md)) pins them; `hab` checks the installed version before each run |
 | Tor | The distribution's `tor` (`tor@default.service`); version recorded per run |
 
 The only later commit on `master` (2026-12-18) changes the license text, not the code.
@@ -63,7 +63,15 @@ from `src/internal/tor/torrc.go` at the pinned tag.
 
 None of the strictest settings changes the firewall: they harden Tor itself, and `--safe-kill`
 kills a fixed list of applications (`src/internal/safekill/`) and cleans caches with BleachBit
-before start. Bridges and the HTTP proxy are left out: they change how Tor connects, not what
+before start.
+
+**Deviation in the harness:** `hab` starts the strictest configuration without `--safe-kill`. Run
+through the QEMU guest agent, outside any graphical session, `anonsurf start --safe-kill` fails at
+"clear application caches" (BleachBit asks for `xhost si:localuser:root` on Wayland) and the start
+is aborted. Since `--safe-kill` changes neither the firewall nor Tor, leaving it out does not change
+what the containment tests measure. Running it inside a desktop session is left for later.
+
+Bridges and the HTTP proxy are left out: they change how Tor connects, not what
 leaks, and they are a topology of their own.
 
 ## Not applicable
@@ -72,5 +80,3 @@ leaks, and they are a topology of their own.
 | :--- | :--- |
 | T5 | No long-running supervisor process to kill (`anonsurfd` is `oneshot`) |
 | M1–M4, "time to contain" only | AnonSurf does not document tamper detection; the frames leaked after each change are still measured and reported |
-
-<!-- TODO at campaign start: confirm both rows on the pinned packages. -->
