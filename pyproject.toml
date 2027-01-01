@@ -20,7 +20,7 @@ classifiers = [
 ]
 dependencies = [
     # Pinned exactly: the campaign's measurements depend on its classifier and capture.
-    "network-sandbox-engine==3.2.0",
+    "network-sandbox-engine==3.5.0",
 ]
 
 [project.optional-dependencies]
